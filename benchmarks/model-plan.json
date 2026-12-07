@@ -1,0 +1,15 @@
+{
+  "description": "Exact variants: no automatic model or provider substitution.",
+  "models": [
+    {"id": "openai-whisper-tiny-generic-cpu:4", "kind": "speech", "provider": "CPUExecutionProvider", "label": "Whisper tiny / CPU"},
+    {"id": "openai-whisper-base-generic-cpu:3", "kind": "speech", "provider": "CPUExecutionProvider", "label": "Whisper base / CPU"},
+    {"id": "openai-whisper-small-generic-cpu:4", "kind": "speech", "provider": "CPUExecutionProvider", "label": "Whisper small / CPU"},
+    {"id": "openai-whisper-small-cuda-gpu:3", "kind": "speech", "provider": "CUDAExecutionProvider", "label": "Whisper small / CUDA"},
+    {"id": "parakeet-tdt-0.6b-v2-cuda-gpu:1", "kind": "speech", "provider": "CUDAExecutionProvider", "label": "Parakeet TDT 0.6B / CUDA"},
+    {"id": "qwen2.5-0.5b-instruct-generic-cpu:4", "kind": "reasoning", "provider": "CPUExecutionProvider", "label": "Qwen2.5 0.5B / CPU"},
+    {"id": "qwen2.5-1.5b-instruct-generic-cpu:4", "kind": "reasoning", "provider": "CPUExecutionProvider", "label": "Qwen2.5 1.5B / CPU"},
+    {"id": "Phi-4-mini-instruct-generic-cpu:5", "kind": "reasoning", "provider": "CPUExecutionProvider", "label": "Phi-4-mini 3.8B / CPU"},
+    {"id": "Phi-4-mini-instruct-cuda-gpu:5", "kind": "reasoning", "provider": "CUDAExecutionProvider", "label": "Phi-4-mini 3.8B / CUDA"},
+    {"id": "qwen2.5-7b-instruct-cuda-gpu:4", "kind": "reasoning", "provider": "CUDAExecutionProvider", "label": "Qwen2.5 7B / CUDA"}
+  ]
+}

@@ -1,0 +1,144 @@
+{
+    "id":  "owner-comprehensive",
+    "folder":  "",
+    "title":  "Synthetic owner discovery: business to home, life protection and estate planning",
+    "direction":  "BUSINESS_TO_PERSONAL",
+    "summary":  "Comprehensive owner conversation covering an explicit home move, life insurance and succession, with separate permissions.",
+    "topics":  [
+                   "mortgage",
+                   "life_insurance",
+                   "estate_trust"
+               ],
+    "voices":  "Windows built-in text-to-speech (Microsoft David / Microsoft Zira). Fictional people, scripted call.",
+    "turns":  [
+                  {
+                      "index":  0,
+                      "speaker":  "pro",
+                      "file":  "turn-01.wav",
+                      "text":  "I\u0027m Sam, your relationship banker. What would you like to discuss about your business today?",
+                      "seconds":  6.76
+                  },
+                  {
+                      "index":  1,
+                      "speaker":  "client",
+                      "file":  "turn-02.wav",
+                      "text":  "I own Example Workshop. We plan a home move next spring and I want to ask about a mortgage conversation.",
+                      "seconds":  7.47
+                  },
+                  {
+                      "index":  2,
+                      "speaker":  "pro",
+                      "file":  "turn-03.wav",
+                      "text":  "May we bridge from our business conversation to your personal questions? There is no commitment.",
+                      "seconds":  6.62
+                  },
+                  {
+                      "index":  3,
+                      "speaker":  "client",
+                      "file":  "turn-04.wav",
+                      "text":  "Yes, you may bridge to those personal questions. I also want to ask about life insurance for my family and business, and estate and succession planning.",
+                      "seconds":  10.44
+                  },
+                  {
+                      "index":  4,
+                      "speaker":  "pro",
+                      "file":  "turn-05.wav",
+                      "text":  "We can explore mortgage, life insurance and estate planning specialist conversations. Terms and access require confirmation. Insurance purchase is not required for banking or credit.",
+                      "seconds":  13.19
+                  },
+                  {
+                      "index":  5,
+                      "speaker":  "client",
+                      "file":  "turn-06.wav",
+                      "text":  "I want to understand those three areas, but I am not giving permission for an introduction yet.",
+                      "seconds":  6.29
+                  },
+                  {
+                      "index":  6,
+                      "speaker":  "pro",
+                      "file":  "turn-07.wav",
+                      "text":  "Understood. Separately, may I introduce you to mortgage, life insurance and estate and trust planning specialists?",
+                      "seconds":  8.79
+                  },
+                  {
+                      "index":  7,
+                      "speaker":  "client",
+                      "file":  "turn-08.wav",
+                      "text":  "Yes, you may introduce me to those three specialists for a conversation. I understand this is not a product recommendation or credit decision.",
+                      "seconds":  9.77
+                  },
+                  {
+                      "index":  8,
+                      "speaker":  "pro",
+                      "file":  "turn-09.wav",
+                      "text":  "A banker will review the local proposal first. Nothing has been sent. Insurance and investment products are not FDIC insured, not bank guaranteed, not deposits, and may lose value. No tax, legal, insurance or investment advice is provided.",
+                      "seconds":  19.26
+                  },
+                  {
+                      "index":  9,
+                      "speaker":  "client",
+                      "file":  "turn-10.wav",
+                      "text":  "Thank you. Please confirm current availability, access, eligibility, licensing, geography and terms with each specialist before any next step.",
+                      "seconds":  11.38
+                  }
+              ],
+    "rehearsal_es":  [
+                         "Soy Sam, su banquero de relaciones. ¿Qué le gustaría conversar hoy sobre su negocio?",
+                         "Soy dueño de Example Workshop. Planeamos mudarnos de casa la próxima primavera y quiero preguntar por una hipoteca.",
+                         "¿Me permite pasar de nuestra conversación de negocios a sus preguntas personales? No hay ningún compromiso.",
+                         "Sí, puede pasar a esas preguntas personales. También quiero preguntar por un seguro de vida para mi familia y mi negocio, y por planificación patrimonial y de sucesión.",
+                         "Podemos explorar conversaciones con especialistas en hipotecas, seguros de vida y planificación patrimonial. Las condiciones y el acceso requieren confirmación. Comprar un seguro no es necesario para servicios bancarios ni crédito.",
+                         "Quiero entender esas tres áreas, pero todavía no autorizo ninguna presentación.",
+                         "Entendido. Por separado, ¿me autoriza a presentarle a especialistas en hipotecas, seguros de vida y planificación patrimonial y de fideicomisos?",
+                         "Sí, puede presentarme a esos tres especialistas para conversar. Entiendo que esto no es una recomendación de producto ni una decisión de crédito.",
+                         "Un banquero revisará primero la propuesta local. No se ha enviado nada. Los productos de seguros e inversión no están asegurados por la FDIC, no están garantizados por el banco, no son depósitos y pueden perder valor. No se ofrece asesoramiento fiscal, legal, de seguros ni de inversiones.",
+                         "Gracias. Confirme la disponibilidad actual, el acceso, la elegibilidad, las licencias, la ubicación y las condiciones con cada especialista antes de seguir adelante."
+                     ],
+    "rehearsal_analysis":  {
+                               "2":  {
+                                         "need":  "Owner explicitly asks about a home move and mortgage conversation. [TURN-02]",
+                                         "open_items":  [
+
+                                                        ],
+                                         "sentiment":  "calm",
+                                         "next_question":  "May we bridge from your business discussion to your personal home-move questions? [TURN-02]",
+                                         "tip":  "Ask without pressure; separate discovery from a specialist introduction."
+                                     },
+                               "4":  {
+                                         "need":  "Owner explicitly raises mortgage, life insurance and estate / succession questions. [TURN-04]",
+                                         "open_items":  [
+                                                            "Current specialist access and terms unverified"
+                                                        ],
+                                         "sentiment":  "calm",
+                                         "next_question":  "What would you like each specialist to understand about these questions before any introduction? [TURN-04]",
+                                         "tip":  "Ask without pressure; separate discovery from a specialist introduction."
+                                     },
+                               "6":  {
+                                         "need":  "Owner wants discovery but withholds introduction permission. [TURN-06]",
+                                         "open_items":  [
+
+                                                        ],
+                                         "sentiment":  "calm",
+                                         "next_question":  "Would you prefer to keep exploring your questions without an introduction? [TURN-06]",
+                                         "tip":  "Ask without pressure; separate discovery from a specialist introduction."
+                                     },
+                               "8":  {
+                                         "need":  "Owner explicitly asks for separate specialist conversations, not a product recommendation. [TURN-08]",
+                                         "open_items":  [
+
+                                                        ],
+                                         "sentiment":  "calm",
+                                         "next_question":  "Which stated questions would you like the banker to include in a human-reviewed local preview? [TURN-08]",
+                                         "tip":  "Ask without pressure; separate discovery from a specialist introduction."
+                                     },
+                               "10":  {
+                                          "need":  "Owner requests confirmation of current specialist availability and terms. [TURN-10]",
+                                          "open_items":  [
+                                                             "Availability, licensing, geography and current terms"
+                                                         ],
+                                          "sentiment":  "calm",
+                                          "next_question":  "What would you like clarified before any next step? [TURN-10]",
+                                          "tip":  "Ask without pressure; separate discovery from a specialist introduction."
+                                      }
+                           }
+}

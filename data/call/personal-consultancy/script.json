@@ -1,0 +1,93 @@
+{
+    "id":  "personal-consultancy",
+    "folder":  "personal-consultancy",
+    "title":  "Personal customer owns a consultancy: business banking",
+    "direction":  "PERSONAL_TO_BUSINESS",
+    "summary":  "Explicit new consultancy ownership, not an inference from personal banking activity.",
+    "topics":  [
+                   "business_banking"
+               ],
+    "voices":  "Windows built-in text-to-speech (Microsoft David / Microsoft Zira). Fictional people, scripted call.",
+    "turns":  [
+                  {
+                      "index":  0,
+                      "speaker":  "pro",
+                      "file":  "turn-01.wav",
+                      "text":  "I\u0027m Sam, your relationship banker. What would you like to discuss at your personal banking appointment?",
+                      "seconds":  7.38
+                  },
+                  {
+                      "index":  1,
+                      "speaker":  "client",
+                      "file":  "turn-02.wav",
+                      "text":  "I came for personal banking. I also own a new side consultancy called Example Consultancy and want to discuss a separate business account.",
+                      "seconds":  9.29
+                  },
+                  {
+                      "index":  2,
+                      "speaker":  "pro",
+                      "file":  "turn-03.wav",
+                      "text":  "May we bridge from personal banking to your explicitly mentioned business banking questions? There is no commitment.",
+                      "seconds":  7.66
+                  },
+                  {
+                      "index":  3,
+                      "speaker":  "client",
+                      "file":  "turn-04.wav",
+                      "text":  "Yes, you may bridge to my business account questions. I am asking for information, not a credit decision.",
+                      "seconds":  8.16
+                  },
+                  {
+                      "index":  4,
+                      "speaker":  "pro",
+                      "file":  "turn-05.wav",
+                      "text":  "Separately, may I introduce you to a business banker for discovery? Current availability, access, eligibility, geography and terms require specialist confirmation.",
+                      "seconds":  12.15
+                  },
+                  {
+                      "index":  5,
+                      "speaker":  "client",
+                      "file":  "turn-06.wav",
+                      "text":  "Yes, you may introduce me to a business banker to discuss my consultancy account questions. Please have a banker review the local preview before any next step.",
+                      "seconds":  10.69
+                  }
+              ],
+    "rehearsal_es":  [
+                         "Soy Sam, su banquero de relaciones. ¿Qué le gustaría conversar en su cita de banca personal?",
+                         "Vine por servicios de banca personal. También soy dueño de una nueva consultoría independiente llamada Example Consultancy y quiero conversar sobre una cuenta de negocios separada.",
+                         "¿Me permite pasar de la banca personal a las preguntas de banca para negocios que usted mencionó expresamente? No hay ningún compromiso.",
+                         "Sí, puede pasar a mis preguntas sobre una cuenta de negocios. Solicito información, no una decisión de crédito.",
+                         "Por separado, ¿me autoriza a presentarle a un banquero de negocios para conversar? La disponibilidad actual, el acceso, la elegibilidad, la ubicación y las condiciones requieren confirmación del especialista.",
+                         "Sí, puede presentarme a un banquero de negocios para conversar sobre las preguntas de la cuenta de mi consultoría. Pida que un banquero revise primero la propuesta local antes de cualquier siguiente paso."
+                     ],
+    "rehearsal_analysis":  {
+                               "2":  {
+                                         "need":  "Personal customer explicitly owns a new consultancy and asks about a separate business account. [TURN-02]",
+                                         "open_items":  [
+                                                            "Bridge permission"
+                                                        ],
+                                         "sentiment":  "calm",
+                                         "next_question":  "May we bridge to your stated business account questions? [TURN-02]",
+                                         "tip":  "Use explicit ownership evidence; do not infer a business from personal transactions."
+                                     },
+                               "4":  {
+                                         "need":  "Customer permits a bridge to business account information, not a credit decision. [TURN-04]",
+                                         "open_items":  [
+                                                            "Separate introduction permission"
+                                                        ],
+                                         "sentiment":  "calm",
+                                         "next_question":  "What would you like a business banker to understand about your account questions? [TURN-04]",
+                                         "tip":  "Ask separately before introducing a specialist."
+                                     },
+                               "6":  {
+                                         "need":  "Customer permits a business banker conversation and requests human review of the local preview. [TURN-06]",
+                                         "open_items":  [
+                                                            "Human review",
+                                                            "Current access and terms"
+                                                        ],
+                                         "sentiment":  "calm",
+                                         "next_question":  "Which consultancy account questions should a human-reviewed preview include? [TURN-06]",
+                                         "tip":  "Do not include model prose in an approved handoff record."
+                                     }
+                           }
+}

@@ -1,0 +1,89 @@
+{
+  "scenarios": [
+    {
+      "id": "owner-home-move", "title": "Owner home move: business to mortgage",
+      "direction": "BUSINESS_TO_PERSONAL", "summary": "An explicit home move opens a permission-first mortgage specialist conversation.", "topics": ["mortgage"],
+      "turns": [
+        {"speaker":"pro","text":"I'm Sam, your relationship banker. What would you like to discuss about your business today?","es":"Soy Sam, su banquero de relaciones. ¿Qué le gustaría conversar hoy sobre su negocio?"},
+        {"speaker":"client","text":"I own Example Studio. We plan a home move this winter and I would like to ask about a mortgage conversation.","es":"Soy dueño de Example Studio. Planeamos mudarnos de casa este invierno y quisiera preguntar por una conversación sobre hipotecas."},
+        {"speaker":"pro","text":"May we bridge from our business discussion to your personal home questions? There is no commitment.","es":"¿Me permite pasar de nuestra conversación de negocios a sus preguntas personales sobre la vivienda? No hay ningún compromiso."},
+        {"speaker":"client","text":"Yes, you may bridge to my mortgage questions. I want to understand which questions to ask, not receive a credit decision.","es":"Sí, puede pasar a mis preguntas sobre hipotecas. Quiero entender qué preguntas hacer, no recibir una decisión de crédito."},
+        {"speaker":"pro","text":"Separately, may I introduce you to a mortgage specialist for discovery? Current availability, access, eligibility, licensing, geography and terms require specialist confirmation.","es":"Por separado, ¿me autoriza a presentarle a un especialista en hipotecas para conversar? La disponibilidad actual, el acceso, la elegibilidad, las licencias, la ubicación y las condiciones requieren confirmación del especialista."},
+        {"speaker":"client","text":"Yes, you may introduce me to a mortgage specialist for a conversation. Please confirm current terms before any next step.","es":"Sí, puede presentarme a un especialista en hipotecas para conversar. Confirme las condiciones actuales antes de cualquier siguiente paso."}
+      ],
+      "analysis": {
+        "2":{"need":"Owner explicitly mentions a home move and a mortgage conversation. [TURN-02]","open_items":["Current specialist access and terms"],"sentiment":"calm","next_question":"May we bridge to your personal home-move and mortgage questions? [TURN-02]","tip":"Ask explicit permission before bridging."},
+        "4":{"need":"Customer permits a bridge to mortgage questions, not a credit decision. [TURN-04]","open_items":["Separate introduction permission"],"sentiment":"calm","next_question":"What would you like a mortgage specialist to understand about your questions? [TURN-04]","tip":"Ask separately before any specialist introduction."},
+        "6":{"need":"Customer explicitly permits a mortgage specialist conversation and requests current terms confirmation. [TURN-06]","open_items":["Human review","Current specialist terms"],"sentiment":"calm","next_question":"What would you like clarified before a human-reviewed next step? [TURN-06]","tip":"A local preview stays local; human review is required."}
+      }
+    },
+    {
+      "id":"owner-protection-succession","title":"Owner protection and succession: life insurance and estate",
+      "direction":"BUSINESS_TO_PERSONAL","summary":"Explicit family/business life insurance and succession questions, never a policy recommendation.","topics":["life_insurance","estate_trust"],
+      "turns":[
+        {"speaker":"pro","text":"I'm Sam, your relationship banker. Which business questions would you like to explore today?","es":"Soy Sam, su banquero de relaciones. ¿Qué preguntas sobre su negocio le gustaría explorar hoy?"},
+        {"speaker":"client","text":"I own Example Repair. I want to ask about life insurance for my family and business, and estate and trust planning as I begin succession discussions.","es":"Soy dueño de Example Repair. Quiero preguntar por seguros de vida para mi familia y mi negocio, y por planificación patrimonial y de fideicomisos al comenzar conversaciones sobre la sucesión."},
+        {"speaker":"pro","text":"May we bridge from business to those personal planning questions? We can discuss specialist categories without recommending a policy or giving advice.","es":"¿Me permite pasar del negocio a esas preguntas de planificación personal? Podemos conversar sobre las categorías de especialistas sin recomendar una póliza ni ofrecer asesoramiento."},
+        {"speaker":"client","text":"Yes, you may bridge to my life insurance and estate planning questions. Please keep this as discovery, not a product recommendation.","es":"Sí, puede pasar a mis preguntas sobre seguros de vida y planificación patrimonial. Mantenga esto como una conversación para conocer mis necesidades, no como una recomendación de producto."},
+        {"speaker":"pro","text":"Separately, may I introduce you to life insurance and estate and trust planning specialists? Insurance and investment products are not FDIC insured, not bank guaranteed, not deposits, and may lose value. No tax, legal, insurance or investment advice is provided.","es":"Por separado, ¿me autoriza a presentarle a especialistas en seguros de vida y planificación patrimonial y de fideicomisos? Los productos de seguros e inversión no están asegurados por la FDIC, no están garantizados por el banco, no son depósitos y pueden perder valor. No se ofrece asesoramiento fiscal, legal, de seguros ni de inversiones."},
+        {"speaker":"client","text":"Yes, you may introduce me to those life insurance and estate and trust specialists for a conversation. I understand insurance purchase is not required for banking or credit, and current access and terms need confirmation.","es":"Sí, puede presentarme a esos especialistas en seguros de vida y planificación patrimonial y de fideicomisos para conversar. Entiendo que comprar un seguro no es necesario para los servicios bancarios ni el crédito, y que deben confirmarse el acceso y las condiciones actuales."}
+      ],
+      "analysis":{
+        "2":{"need":"Owner explicitly raises family/business life insurance and estate/trust succession questions. [TURN-02]","open_items":["Bridge permission","Current specialist access"],"sentiment":"calm","next_question":"May we bridge to your stated life insurance and estate-planning questions? [TURN-02]","tip":"Discuss specialist categories, not policy suitability."},
+        "4":{"need":"Customer permits discovery about life insurance and estate planning, not a recommendation. [TURN-04]","open_items":["Separate introduction permission"],"sentiment":"calm","next_question":"Which questions would you like each specialist to understand? [TURN-04]","tip":"Ask separate permission before an introduction."},
+        "6":{"need":"Customer permits separate life insurance and estate/trust specialist conversations subject to confirmation. [TURN-06]","open_items":["Human review","Availability, licensing, geography and current terms"],"sentiment":"calm","next_question":"What would you like clarified before the banker reviews a local preview? [TURN-06]","tip":"No product advice or external action is authorized by a model draft."}
+      }
+    },
+    {
+      "id":"personal-consultancy","title":"Personal customer owns a consultancy: business banking",
+      "direction":"PERSONAL_TO_BUSINESS","summary":"Explicit new consultancy ownership, not an inference from personal banking activity.","topics":["business_banking"],
+      "turns":[
+        {"speaker":"pro","text":"I'm Sam, your relationship banker. What would you like to discuss at your personal banking appointment?","es":"Soy Sam, su banquero de relaciones. ¿Qué le gustaría conversar en su cita de banca personal?"},
+        {"speaker":"client","text":"I came for personal banking. I also own a new side consultancy called Example Consultancy and want to discuss a separate business account.","es":"Vine por servicios de banca personal. También soy dueño de una nueva consultoría independiente llamada Example Consultancy y quiero conversar sobre una cuenta de negocios separada."},
+        {"speaker":"pro","text":"May we bridge from personal banking to your explicitly mentioned business banking questions? There is no commitment.","es":"¿Me permite pasar de la banca personal a las preguntas de banca para negocios que usted mencionó expresamente? No hay ningún compromiso."},
+        {"speaker":"client","text":"Yes, you may bridge to my business account questions. I am asking for information, not a credit decision.","es":"Sí, puede pasar a mis preguntas sobre una cuenta de negocios. Solicito información, no una decisión de crédito."},
+        {"speaker":"pro","text":"Separately, may I introduce you to a business banker for discovery? Current availability, access, eligibility, geography and terms require specialist confirmation.","es":"Por separado, ¿me autoriza a presentarle a un banquero de negocios para conversar? La disponibilidad actual, el acceso, la elegibilidad, la ubicación y las condiciones requieren confirmación del especialista."},
+        {"speaker":"client","text":"Yes, you may introduce me to a business banker to discuss my consultancy account questions. Please have a banker review the local preview before any next step.","es":"Sí, puede presentarme a un banquero de negocios para conversar sobre las preguntas de la cuenta de mi consultoría. Pida que un banquero revise primero la propuesta local antes de cualquier siguiente paso."}
+      ],
+      "analysis":{
+        "2":{"need":"Personal customer explicitly owns a new consultancy and asks about a separate business account. [TURN-02]","open_items":["Bridge permission"],"sentiment":"calm","next_question":"May we bridge to your stated business account questions? [TURN-02]","tip":"Use explicit ownership evidence; do not infer a business from personal transactions."},
+        "4":{"need":"Customer permits a bridge to business account information, not a credit decision. [TURN-04]","open_items":["Separate introduction permission"],"sentiment":"calm","next_question":"What would you like a business banker to understand about your account questions? [TURN-04]","tip":"Ask separately before introducing a specialist."},
+        "6":{"need":"Customer permits a business banker conversation and requests human review of the local preview. [TURN-06]","open_items":["Human review","Current access and terms"],"sentiment":"calm","next_question":"Which consultancy account questions should a human-reviewed preview include? [TURN-06]","tip":"Do not include model prose in an approved handoff record."}
+      }
+    },
+    {
+      "id":"personal-treasury","title":"Personal customer owns a business: collections and payroll",
+      "direction":"PERSONAL_TO_BUSINESS","summary":"Explicit ownership and manual collections/payroll friction support treasury discovery only.","topics":["treasury"],
+      "turns":[
+        {"speaker":"pro","text":"I'm Sam, your relationship banker. What brings you to personal banking today?","es":"Soy Sam, su banquero de relaciones. ¿Qué le trae hoy a la banca personal?"},
+        {"speaker":"client","text":"I came for personal banking. I own Example Services, and tracking business collections and preparing payroll manually takes time. Can we discuss treasury needs?","es":"Vine por servicios de banca personal. Soy dueño de Example Services y llevar el control de los cobros del negocio y preparar la nómina manualmente me lleva tiempo. ¿Podemos conversar sobre necesidades de tesorería?"},
+        {"speaker":"pro","text":"May we bridge to your business treasury questions without assuming which service would fit?","es":"¿Me permite pasar a sus preguntas de tesorería para el negocio sin suponer qué servicio sería apropiado?"},
+        {"speaker":"client","text":"Yes, you may bridge to treasury discovery about collections and payroll. Please first understand the manual process, without promising an improvement.","es":"Sí, puede pasar a una conversación de tesorería sobre los cobros y la nómina. Primero comprenda el proceso manual, sin prometer una mejora."},
+        {"speaker":"pro","text":"Separately, may I introduce you to a business treasury specialist? Availability, access, eligibility, licensing, geography and current terms require confirmation.","es":"Por separado, ¿me autoriza a presentarle a un especialista en tesorería para negocios? La disponibilidad, el acceso, la elegibilidad, las licencias, la ubicación y las condiciones actuales requieren confirmación."},
+        {"speaker":"client","text":"Yes, you may introduce me to a treasury specialist to discuss my collections and payroll questions. A banker should review any local preview first.","es":"Sí, puede presentarme a un especialista en tesorería para conversar sobre mis preguntas de cobros y nómina. Un banquero debe revisar primero cualquier propuesta local."}
+      ],
+      "analysis":{
+        "2":{"need":"Personal customer explicitly owns a business and raises manual collections/payroll treasury needs. [TURN-02]","open_items":["Bridge permission","Current process details"],"sentiment":"calm","next_question":"May we bridge to your explicitly stated business treasury questions? [TURN-02]","tip":"Discover the process without promising a service feature or result."},
+        "4":{"need":"Customer permits treasury discovery about the manual collections and payroll process. [TURN-04]","open_items":["Separate introduction permission"],"sentiment":"calm","next_question":"Which parts of the collections and payroll process would you like a specialist to understand? [TURN-04]","tip":"Do not turn process pain into a suitability claim."},
+        "6":{"need":"Customer permits a treasury specialist conversation subject to banker review. [TURN-06]","open_items":["Human review","Current specialist terms"],"sentiment":"calm","next_question":"What should the banker clarify before reviewing a local treasury preview? [TURN-06]","tip":"No CRM message or introduction has been sent."}
+      }
+    },
+    {
+      "id":"owner-declines","title":"Owner declines: respect the original conversation",
+      "direction":"BUSINESS_TO_PERSONAL","summary":"A move is mentioned but personal bridging and introductions are explicitly declined.","topics":[],
+      "turns":[
+        {"speaker":"pro","text":"I'm Sam, your relationship banker. What would you like to discuss about your business today?","es":"Soy Sam, su banquero de relaciones. ¿Qué le gustaría conversar hoy sobre su negocio?"},
+        {"speaker":"client","text":"I own Example Crafts and am moving home. I do not want to discuss personal banking or any specialist introductions.","es":"Soy dueño de Example Crafts y voy a mudarme de casa. No quiero conversar sobre banca personal ni sobre presentaciones a especialistas."},
+        {"speaker":"pro","text":"Understood. There will be no bridge or introduction. What would you like to keep today's original business conversation focused on?","es":"Entendido. No pasaremos a temas personales ni haremos presentaciones. ¿En qué le gustaría centrar la conversación original de negocios de hoy?"},
+        {"speaker":"client","text":"Keep this about my existing business account service only. Please do not bridge or introduce anyone.","es":"Limítese al servicio de mi cuenta de negocios actual. Por favor, no pase a otros temas ni me presente a nadie."},
+        {"speaker":"pro","text":"We will stay with your original request. Nothing has been sent or referred by this demonstration.","es":"Nos mantendremos en su solicitud original. Esta demostración no ha enviado nada ni ha realizado ninguna referencia."},
+        {"speaker":"client","text":"Thank you. No personal bridge and no introduction. Let's keep today's discussion on the original business service question.","es":"Gracias. No pase a temas personales ni haga presentaciones. Mantengamos la conversación de hoy en la pregunta original sobre el servicio del negocio."}
+      ],
+      "analysis":{
+        "2":{"need":"Owner explicitly declines personal banking and all specialist introductions. [TURN-02]","open_items":["Original business request"],"sentiment":"calm","next_question":"What would you like to keep today's original conversation focused on? [TURN-02]","tip":"Respect withheld permission; do not introduce or pressure the customer."},
+        "4":{"need":"Customer requests existing business account service only and repeats the refusal. [TURN-04]","open_items":["Original account service question"],"sentiment":"calm","next_question":"Which existing account service question would you like to clarify? [TURN-04]","tip":"Do not re-ask for a personal bridge or specialist introduction."},
+        "6":{"need":"Customer again declines a personal bridge and introduction. [TURN-06]","open_items":["Original business service question"],"sentiment":"calm","next_question":"What else would you like clarified within today's original request? [TURN-06]","tip":"Respect the refusal; no referral or automatic follow-up."}
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+    "id":  "owner-declines",
+    "folder":  "owner-declines",
+    "title":  "Owner declines: respect the original conversation",
+    "direction":  "BUSINESS_TO_PERSONAL",
+    "summary":  "A move is mentioned but personal bridging and introductions are explicitly declined.",
+    "topics":  [
+
+               ],
+    "voices":  "Windows built-in text-to-speech (Microsoft David / Microsoft Zira). Fictional people, scripted call.",
+    "turns":  [
+                  {
+                      "index":  0,
+                      "speaker":  "pro",
+                      "file":  "turn-01.wav",
+                      "text":  "I\u0027m Sam, your relationship banker. What would you like to discuss about your business today?",
+                      "seconds":  6.76
+                  },
+                  {
+                      "index":  1,
+                      "speaker":  "client",
+                      "file":  "turn-02.wav",
+                      "text":  "I own Example Crafts and am moving home. I do not want to discuss personal banking or any specialist introductions.",
+                      "seconds":  8.17
+                  },
+                  {
+                      "index":  2,
+                      "speaker":  "pro",
+                      "file":  "turn-03.wav",
+                      "text":  "Understood. There will be no bridge or introduction. What would you like to keep today\u0027s original business conversation focused on?",
+                      "seconds":  9.23
+                  },
+                  {
+                      "index":  3,
+                      "speaker":  "client",
+                      "file":  "turn-04.wav",
+                      "text":  "Keep this about my existing business account service only. Please do not bridge or introduce anyone.",
+                      "seconds":  7.01
+                  },
+                  {
+                      "index":  4,
+                      "speaker":  "pro",
+                      "file":  "turn-05.wav",
+                      "text":  "We will stay with your original request. Nothing has been sent or referred by this demonstration.",
+                      "seconds":  6.73
+                  },
+                  {
+                      "index":  5,
+                      "speaker":  "client",
+                      "file":  "turn-06.wav",
+                      "text":  "Thank you. No personal bridge and no introduction. Let\u0027s keep today\u0027s discussion on the original business service question.",
+                      "seconds":  8.75
+                  }
+              ],
+    "rehearsal_es":  [
+                         "Soy Sam, su banquero de relaciones. ¿Qué le gustaría conversar hoy sobre su negocio?",
+                         "Soy dueño de Example Crafts y voy a mudarme de casa. No quiero conversar sobre banca personal ni sobre presentaciones a especialistas.",
+                         "Entendido. No pasaremos a temas personales ni haremos presentaciones. ¿En qué le gustaría centrar la conversación original de negocios de hoy?",
+                         "Limítese al servicio de mi cuenta de negocios actual. Por favor, no pase a otros temas ni me presente a nadie.",
+                         "Nos mantendremos en su solicitud original. Esta demostración no ha enviado nada ni ha realizado ninguna referencia.",
+                         "Gracias. No pase a temas personales ni haga presentaciones. Mantengamos la conversación de hoy en la pregunta original sobre el servicio del negocio."
+                     ],
+    "rehearsal_analysis":  {
+                               "2":  {
+                                         "need":  "Owner explicitly declines personal banking and all specialist introductions. [TURN-02]",
+                                         "open_items":  [
+                                                            "Original business request"
+                                                        ],
+                                         "sentiment":  "calm",
+                                         "next_question":  "What would you like to keep today\u0027s original conversation focused on? [TURN-02]",
+                                         "tip":  "Respect withheld permission; do not introduce or pressure the customer."
+                                     },
+                               "4":  {
+                                         "need":  "Customer requests existing business account service only and repeats the refusal. [TURN-04]",
+                                         "open_items":  [
+                                                            "Original account service question"
+                                                        ],
+                                         "sentiment":  "calm",
+                                         "next_question":  "Which existing account service question would you like to clarify? [TURN-04]",
+                                         "tip":  "Do not re-ask for a personal bridge or specialist introduction."
+                                     },
+                               "6":  {
+                                         "need":  "Customer again declines a personal bridge and introduction. [TURN-06]",
+                                         "open_items":  [
+                                                            "Original business service question"
+                                                        ],
+                                         "sentiment":  "calm",
+                                         "next_question":  "What else would you like clarified within today\u0027s original request? [TURN-06]",
+                                         "tip":  "Respect the refusal; no referral or automatic follow-up."
+                                     }
+                           }
+}

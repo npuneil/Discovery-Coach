@@ -1,0 +1,11 @@
+profile,package,scenarios,replays,turns,none_mock_parity,partitioned_cuda,live_host_guard
+ultra-16,win-arm64,6,12,80,passed,False,silicon and tier eligible; live memory/provider checks are separate
+ultra-32,win-arm64,6,12,80,passed,False,silicon and tier eligible; live memory/provider checks are separate
+ultra-64,win-arm64,6,12,80,passed,True,silicon and tier eligible; live memory/provider checks are separate
+ultra-128,win-arm64,6,12,80,passed,True,silicon and tier eligible; live memory/provider checks are separate
+snapdragon-16,win-arm64,6,12,80,passed,False,rejected before models/MCP: The actual ARM64 CPU is not identified as Qualcomm/Snapdragon. NVIDIA ARM64 is not represented as Snapdragon.
+snapdragon-32,win-arm64,6,12,80,passed,False,rejected before models/MCP: The actual ARM64 CPU is not identified as Qualcomm/Snapdragon. NVIDIA ARM64 is not represented as Snapdragon.
+snapdragon-64,win-arm64,6,12,80,passed,False,rejected before models/MCP: The actual ARM64 CPU is not identified as Qualcomm/Snapdragon. NVIDIA ARM64 is not represented as Snapdragon.
+intel-16,win-x64,6,12,80,passed,False,rejected before models/MCP: The actual CPU is not identified as Intel; the Intel device label cannot be claimed.
+intel-32,win-x64,6,12,80,passed,False,rejected before models/MCP: The actual CPU is not identified as Intel; the Intel device label cannot be claimed.
+intel-64,win-x64,6,12,80,passed,False,rejected before models/MCP: The actual CPU is not identified as Intel; the Intel device label cannot be claimed.

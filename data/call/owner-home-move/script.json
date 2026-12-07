@@ -1,0 +1,93 @@
+{
+    "id":  "owner-home-move",
+    "folder":  "owner-home-move",
+    "title":  "Owner home move: business to mortgage",
+    "direction":  "BUSINESS_TO_PERSONAL",
+    "summary":  "An explicit home move opens a permission-first mortgage specialist conversation.",
+    "topics":  [
+                   "mortgage"
+               ],
+    "voices":  "Windows built-in text-to-speech (Microsoft David / Microsoft Zira). Fictional people, scripted call.",
+    "turns":  [
+                  {
+                      "index":  0,
+                      "speaker":  "pro",
+                      "file":  "turn-01.wav",
+                      "text":  "I\u0027m Sam, your relationship banker. What would you like to discuss about your business today?",
+                      "seconds":  6.76
+                  },
+                  {
+                      "index":  1,
+                      "speaker":  "client",
+                      "file":  "turn-02.wav",
+                      "text":  "I own Example Studio. We plan a home move this winter and I would like to ask about a mortgage conversation.",
+                      "seconds":  7.37
+                  },
+                  {
+                      "index":  2,
+                      "speaker":  "pro",
+                      "file":  "turn-03.wav",
+                      "text":  "May we bridge from our business discussion to your personal home questions? There is no commitment.",
+                      "seconds":  6.64
+                  },
+                  {
+                      "index":  3,
+                      "speaker":  "client",
+                      "file":  "turn-04.wav",
+                      "text":  "Yes, you may bridge to my mortgage questions. I want to understand which questions to ask, not receive a credit decision.",
+                      "seconds":  9.08
+                  },
+                  {
+                      "index":  4,
+                      "speaker":  "pro",
+                      "file":  "turn-05.wav",
+                      "text":  "Separately, may I introduce you to a mortgage specialist for discovery? Current availability, access, eligibility, licensing, geography and terms require specialist confirmation.",
+                      "seconds":  14.18
+                  },
+                  {
+                      "index":  5,
+                      "speaker":  "client",
+                      "file":  "turn-06.wav",
+                      "text":  "Yes, you may introduce me to a mortgage specialist for a conversation. Please confirm current terms before any next step.",
+                      "seconds":  8.72
+                  }
+              ],
+    "rehearsal_es":  [
+                         "Soy Sam, su banquero de relaciones. ¿Qué le gustaría conversar hoy sobre su negocio?",
+                         "Soy dueño de Example Studio. Planeamos mudarnos de casa este invierno y quisiera preguntar por una conversación sobre hipotecas.",
+                         "¿Me permite pasar de nuestra conversación de negocios a sus preguntas personales sobre la vivienda? No hay ningún compromiso.",
+                         "Sí, puede pasar a mis preguntas sobre hipotecas. Quiero entender qué preguntas hacer, no recibir una decisión de crédito.",
+                         "Por separado, ¿me autoriza a presentarle a un especialista en hipotecas para conversar? La disponibilidad actual, el acceso, la elegibilidad, las licencias, la ubicación y las condiciones requieren confirmación del especialista.",
+                         "Sí, puede presentarme a un especialista en hipotecas para conversar. Confirme las condiciones actuales antes de cualquier siguiente paso."
+                     ],
+    "rehearsal_analysis":  {
+                               "2":  {
+                                         "need":  "Owner explicitly mentions a home move and a mortgage conversation. [TURN-02]",
+                                         "open_items":  [
+                                                            "Current specialist access and terms"
+                                                        ],
+                                         "sentiment":  "calm",
+                                         "next_question":  "May we bridge to your personal home-move and mortgage questions? [TURN-02]",
+                                         "tip":  "Ask explicit permission before bridging."
+                                     },
+                               "4":  {
+                                         "need":  "Customer permits a bridge to mortgage questions, not a credit decision. [TURN-04]",
+                                         "open_items":  [
+                                                            "Separate introduction permission"
+                                                        ],
+                                         "sentiment":  "calm",
+                                         "next_question":  "What would you like a mortgage specialist to understand about your questions? [TURN-04]",
+                                         "tip":  "Ask separately before any specialist introduction."
+                                     },
+                               "6":  {
+                                         "need":  "Customer explicitly permits a mortgage specialist conversation and requests current terms confirmation. [TURN-06]",
+                                         "open_items":  [
+                                                            "Human review",
+                                                            "Current specialist terms"
+                                                        ],
+                                         "sentiment":  "calm",
+                                         "next_question":  "What would you like clarified before a human-reviewed next step? [TURN-06]",
+                                         "tip":  "A local preview stays local; human review is required."
+                                     }
+                           }
+}

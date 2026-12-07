@@ -1,0 +1,5 @@
+<Project>
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol.Core" Version="1.4.2" />
+  </ItemGroup>
+</Project>

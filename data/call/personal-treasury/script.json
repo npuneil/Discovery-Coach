@@ -1,0 +1,94 @@
+{
+    "id":  "personal-treasury",
+    "folder":  "personal-treasury",
+    "title":  "Personal customer owns a business: collections and payroll",
+    "direction":  "PERSONAL_TO_BUSINESS",
+    "summary":  "Explicit ownership and manual collections/payroll friction support treasury discovery only.",
+    "topics":  [
+                   "treasury"
+               ],
+    "voices":  "Windows built-in text-to-speech (Microsoft David / Microsoft Zira). Fictional people, scripted call.",
+    "turns":  [
+                  {
+                      "index":  0,
+                      "speaker":  "pro",
+                      "file":  "turn-01.wav",
+                      "text":  "I\u0027m Sam, your relationship banker. What brings you to personal banking today?",
+                      "seconds":  6.27
+                  },
+                  {
+                      "index":  1,
+                      "speaker":  "client",
+                      "file":  "turn-02.wav",
+                      "text":  "I came for personal banking. I own Example Services, and tracking business collections and preparing payroll manually takes time. Can we discuss treasury needs?",
+                      "seconds":  11.64
+                  },
+                  {
+                      "index":  2,
+                      "speaker":  "pro",
+                      "file":  "turn-03.wav",
+                      "text":  "May we bridge to your business treasury questions without assuming which service would fit?",
+                      "seconds":  5.29
+                  },
+                  {
+                      "index":  3,
+                      "speaker":  "client",
+                      "file":  "turn-04.wav",
+                      "text":  "Yes, you may bridge to treasury discovery about collections and payroll. Please first understand the manual process, without promising an improvement.",
+                      "seconds":  10.44
+                  },
+                  {
+                      "index":  4,
+                      "speaker":  "pro",
+                      "file":  "turn-05.wav",
+                      "text":  "Separately, may I introduce you to a business treasury specialist? Availability, access, eligibility, licensing, geography and current terms require confirmation.",
+                      "seconds":  13.27
+                  },
+                  {
+                      "index":  5,
+                      "speaker":  "client",
+                      "file":  "turn-06.wav",
+                      "text":  "Yes, you may introduce me to a treasury specialist to discuss my collections and payroll questions. A banker should review any local preview first.",
+                      "seconds":  10.12
+                  }
+              ],
+    "rehearsal_es":  [
+                         "Soy Sam, su banquero de relaciones. ¿Qué le trae hoy a la banca personal?",
+                         "Vine por servicios de banca personal. Soy dueño de Example Services y llevar el control de los cobros del negocio y preparar la nómina manualmente me lleva tiempo. ¿Podemos conversar sobre necesidades de tesorería?",
+                         "¿Me permite pasar a sus preguntas de tesorería para el negocio sin suponer qué servicio sería apropiado?",
+                         "Sí, puede pasar a una conversación de tesorería sobre los cobros y la nómina. Primero comprenda el proceso manual, sin prometer una mejora.",
+                         "Por separado, ¿me autoriza a presentarle a un especialista en tesorería para negocios? La disponibilidad, el acceso, la elegibilidad, las licencias, la ubicación y las condiciones actuales requieren confirmación.",
+                         "Sí, puede presentarme a un especialista en tesorería para conversar sobre mis preguntas de cobros y nómina. Un banquero debe revisar primero cualquier propuesta local."
+                     ],
+    "rehearsal_analysis":  {
+                               "2":  {
+                                         "need":  "Personal customer explicitly owns a business and raises manual collections/payroll treasury needs. [TURN-02]",
+                                         "open_items":  [
+                                                            "Bridge permission",
+                                                            "Current process details"
+                                                        ],
+                                         "sentiment":  "calm",
+                                         "next_question":  "May we bridge to your explicitly stated business treasury questions? [TURN-02]",
+                                         "tip":  "Discover the process without promising a service feature or result."
+                                     },
+                               "4":  {
+                                         "need":  "Customer permits treasury discovery about the manual collections and payroll process. [TURN-04]",
+                                         "open_items":  [
+                                                            "Separate introduction permission"
+                                                        ],
+                                         "sentiment":  "calm",
+                                         "next_question":  "Which parts of the collections and payroll process would you like a specialist to understand? [TURN-04]",
+                                         "tip":  "Do not turn process pain into a suitability claim."
+                                     },
+                               "6":  {
+                                         "need":  "Customer permits a treasury specialist conversation subject to banker review. [TURN-06]",
+                                         "open_items":  [
+                                                            "Human review",
+                                                            "Current specialist terms"
+                                                        ],
+                                         "sentiment":  "calm",
+                                         "next_question":  "What should the banker clarify before reviewing a local treasury preview? [TURN-06]",
+                                         "tip":  "No CRM message or introduction has been sent."
+                                     }
+                           }
+}

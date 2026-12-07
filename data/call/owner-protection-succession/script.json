@@ -1,0 +1,95 @@
+{
+    "id":  "owner-protection-succession",
+    "folder":  "owner-protection-succession",
+    "title":  "Owner protection and succession: life insurance and estate",
+    "direction":  "BUSINESS_TO_PERSONAL",
+    "summary":  "Explicit family/business life insurance and succession questions, never a policy recommendation.",
+    "topics":  [
+                   "life_insurance",
+                   "estate_trust"
+               ],
+    "voices":  "Windows built-in text-to-speech (Microsoft David / Microsoft Zira). Fictional people, scripted call.",
+    "turns":  [
+                  {
+                      "index":  0,
+                      "speaker":  "pro",
+                      "file":  "turn-01.wav",
+                      "text":  "I\u0027m Sam, your relationship banker. Which business questions would you like to explore today?",
+                      "seconds":  6.95
+                  },
+                  {
+                      "index":  1,
+                      "speaker":  "client",
+                      "file":  "turn-02.wav",
+                      "text":  "I own Example Repair. I want to ask about life insurance for my family and business, and estate and trust planning as I begin succession discussions.",
+                      "seconds":  9.98
+                  },
+                  {
+                      "index":  2,
+                      "speaker":  "pro",
+                      "file":  "turn-03.wav",
+                      "text":  "May we bridge from business to those personal planning questions? We can discuss specialist categories without recommending a policy or giving advice.",
+                      "seconds":  9.66
+                  },
+                  {
+                      "index":  3,
+                      "speaker":  "client",
+                      "file":  "turn-04.wav",
+                      "text":  "Yes, you may bridge to my life insurance and estate planning questions. Please keep this as discovery, not a product recommendation.",
+                      "seconds":  9.6
+                  },
+                  {
+                      "index":  4,
+                      "speaker":  "pro",
+                      "file":  "turn-05.wav",
+                      "text":  "Separately, may I introduce you to life insurance and estate and trust planning specialists? Insurance and investment products are not FDIC insured, not bank guaranteed, not deposits, and may lose value. No tax, legal, insurance or investment advice is provided.",
+                      "seconds":  20.08
+                  },
+                  {
+                      "index":  5,
+                      "speaker":  "client",
+                      "file":  "turn-06.wav",
+                      "text":  "Yes, you may introduce me to those life insurance and estate and trust specialists for a conversation. I understand insurance purchase is not required for banking or credit, and current access and terms need confirmation.",
+                      "seconds":  14.37
+                  }
+              ],
+    "rehearsal_es":  [
+                         "Soy Sam, su banquero de relaciones. ¿Qué preguntas sobre su negocio le gustaría explorar hoy?",
+                         "Soy dueño de Example Repair. Quiero preguntar por seguros de vida para mi familia y mi negocio, y por planificación patrimonial y de fideicomisos al comenzar conversaciones sobre la sucesión.",
+                         "¿Me permite pasar del negocio a esas preguntas de planificación personal? Podemos conversar sobre las categorías de especialistas sin recomendar una póliza ni ofrecer asesoramiento.",
+                         "Sí, puede pasar a mis preguntas sobre seguros de vida y planificación patrimonial. Mantenga esto como una conversación para conocer mis necesidades, no como una recomendación de producto.",
+                         "Por separado, ¿me autoriza a presentarle a especialistas en seguros de vida y planificación patrimonial y de fideicomisos? Los productos de seguros e inversión no están asegurados por la FDIC, no están garantizados por el banco, no son depósitos y pueden perder valor. No se ofrece asesoramiento fiscal, legal, de seguros ni de inversiones.",
+                         "Sí, puede presentarme a esos especialistas en seguros de vida y planificación patrimonial y de fideicomisos para conversar. Entiendo que comprar un seguro no es necesario para los servicios bancarios ni el crédito, y que deben confirmarse el acceso y las condiciones actuales."
+                     ],
+    "rehearsal_analysis":  {
+                               "2":  {
+                                         "need":  "Owner explicitly raises family/business life insurance and estate/trust succession questions. [TURN-02]",
+                                         "open_items":  [
+                                                            "Bridge permission",
+                                                            "Current specialist access"
+                                                        ],
+                                         "sentiment":  "calm",
+                                         "next_question":  "May we bridge to your stated life insurance and estate-planning questions? [TURN-02]",
+                                         "tip":  "Discuss specialist categories, not policy suitability."
+                                     },
+                               "4":  {
+                                         "need":  "Customer permits discovery about life insurance and estate planning, not a recommendation. [TURN-04]",
+                                         "open_items":  [
+                                                            "Separate introduction permission"
+                                                        ],
+                                         "sentiment":  "calm",
+                                         "next_question":  "Which questions would you like each specialist to understand? [TURN-04]",
+                                         "tip":  "Ask separate permission before an introduction."
+                                     },
+                               "6":  {
+                                         "need":  "Customer permits separate life insurance and estate/trust specialist conversations subject to confirmation. [TURN-06]",
+                                         "open_items":  [
+                                                            "Human review",
+                                                            "Availability, licensing, geography and current terms"
+                                                        ],
+                                         "sentiment":  "calm",
+                                         "next_question":  "What would you like clarified before the banker reviews a local preview? [TURN-06]",
+                                         "tip":  "No product advice or external action is authorized by a model draft."
+                                     }
+                           }
+}
