@@ -15,7 +15,16 @@ Choose by **silicon, workload and available memory**, not by adding GPU and host
 
 ## What we measured on the Ultra
 
-The test machine was a Surface Laptop Ultra, NVIDIA RTX Spark N1X, Windows build 28110. Firmware reported **128 GiB installed**, Windows exposed **30.48 GiB host RAM**, and the NVIDIA driver reported a **96 GiB GPU partition**. Those readings describe one machine, not three pools to add. Testing a 16 GB profile on it is not testing a physical 16 GB SKU.
+The performance tables below are the **v1.0.0 baseline**, not new latency measurements of the v1.0.1 question prompt. The test machine was a Surface Laptop Ultra, NVIDIA RTX Spark N1X, Windows build 28110. Firmware reported **128 GiB installed**, Windows exposed **30.48 GiB host RAM**, and the NVIDIA driver reported a **96 GiB GPU partition**. Those readings describe one machine, not three pools to add. Testing a 16 GB profile on it is not testing a physical 16 GB SKU.
+
+**v1.0.1 full calls on that same Ultra:** Each row covers all six scenarios, 20 customer questions per CRM mode. The same 40 audio turns were heard in each mode. The gate can withhold a draft without dropping the customer's turn or changing their permissions.
+
+| Tested configuration | Conversation only: shown / withheld | Mock D365: shown / withheld |
+|---|---:|---:|
+| 16 profile: Qwen2.5 1.5B + Whisper base, CPU, sequential | 14 / 6 | 14 / 6 |
+| 32 profile: explicitly selected Phi-4-mini + Whisper small, CUDA, resident | 19 / 1 | 19 / 1 |
+
+For a live rep demo on this Ultra, the **32 profile with the Phi CUDA pair** produced more displayable questions. That is a comparison of two configurations on one machine, not a claim that doubling RAM improves quality. The [release acceptance report](https://github.com/npuneil/Discovery-Coach/releases/download/v1.0.1/Discovery-Coach-v1.0.1-acceptance.json) includes the exact model IDs, per-scenario counts, withheld reasons and observed client-turn medians by CRM mode. A question passing the gates is not evidence that it is good advice. For Intel and Snapdragon purchases, the hardware measurements are still missing.
 
 **Native end-to-end example:** same home-move recording, second turn, once per CRM mode per run. Turn timing excludes the separate mock lookup.
 

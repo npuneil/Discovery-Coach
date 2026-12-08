@@ -61,8 +61,9 @@ public sealed record CoachTurnResult(
     public string Transcript => Text;
     public string? Need => Analysis?.Need;
     public string? NextQuestion => Analysis?.NextQuestion;
-    public bool BridgePermission { get; init; }
-    public bool IntroductionPermission { get; init; }
+    public TrainingPermissions Permissions { get; init; }
+    public bool BridgePermission => Permissions.Discussion.Decision == PermissionDecision.Granted;
+    public bool IntroductionPermission => Permissions.Introduction.Decision == PermissionDecision.Granted;
     public IReadOnlyList<string> EvidenceIds { get; init; } = [];
     public string Specialist { get; init; } = "Human banker review; no automatic referral";
     public IReadOnlyList<ProductSource> ProductSources { get; init; } = [];

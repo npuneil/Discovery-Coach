@@ -19,8 +19,14 @@ internal static class Program
     [STAThread]
     private static void Main(string[] args)
     {
-        if (args is ["--mock-d365-server"])
+        if (args.Contains("--mock-d365-server", StringComparer.OrdinalIgnoreCase))
         {
+            if (args.Length != 1)
+            {
+                Console.Error.WriteLine("--mock-d365-server must be used alone.");
+                Environment.ExitCode = 1;
+                return;
+            }
             Crm.MockD365Server.RunAsync().GetAwaiter().GetResult();
             return;
         }

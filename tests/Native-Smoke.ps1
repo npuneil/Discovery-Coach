@@ -5,11 +5,25 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 $AE = [System.Windows.Automation.AutomationElement]
 $scope = [System.Windows.Automation.TreeScope]::Descendants
-$window = $AE::RootElement.FindFirst([System.Windows.Automation.TreeScope]::Children,
-    [System.Windows.Automation.PropertyCondition]::new($AE::ProcessIdProperty, $AppPid))
-if (-not $window) { throw "No Discovery Coach window for PID $AppPid" }
+$handle = (Get-Process -Id $AppPid -ErrorAction Stop).MainWindowHandle
+if ($handle -eq [IntPtr]::Zero) { throw "No Discovery Coach window for PID $AppPid" }
+$window = $AE::FromHandle($handle)
+if ($window.Current.ProcessId -ne $AppPid) { throw 'Unexpected window owner' }
+if (-not ('CoachXamlWindow' -as [type])) {
+    Add-Type 'using System; using System.Runtime.InteropServices; public static class CoachXamlWindow {
+      [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern IntPtr FindWindowEx(IntPtr parent, IntPtr after, string cls, string name);
+    }'
+}
+function Get-ContentRoot {
+    # WinUI can expose its UIA fragment on the owned XAML island, not on the top-level window.
+    $child = [CoachXamlWindow]::FindWindowEx($handle,[IntPtr]::Zero,'Microsoft.UI.Content.DesktopChildSiteBridge',$null)
+    if ($child -eq [IntPtr]::Zero) { return $window }
+    $content = $AE::FromHandle($child)
+    if ($content.Current.ProcessId -ne $AppPid) { throw 'Unexpected XAML window owner' }
+    return $content
+}
 function Find-Id([string]$Id) {
-    $window.FindFirst($scope, [System.Windows.Automation.PropertyCondition]::new($AE::AutomationIdProperty, $Id))
+    (Get-ContentRoot).FindFirst($scope, [System.Windows.Automation.PropertyCondition]::new($AE::AutomationIdProperty, $Id))
 }
 function Wait-For([scriptblock]$Probe, [string]$Message) {
     $deadline = (Get-Date).AddSeconds($ReadySeconds)
@@ -85,7 +99,7 @@ function Assert-Cleared {
     if ((Find-Id 'Crm.Brief').Current.Name -match 'ZAC[T]?-') { throw 'CRM context survived reset' }
 }
 if ($Inspect) {
-    $window.FindAll($scope,[System.Windows.Automation.Condition]::TrueCondition) |
+    (Get-ContentRoot).FindAll($scope,[System.Windows.Automation.Condition]::TrueCondition) |
         ForEach-Object { "$($_.Current.ControlType.ProgrammaticName) | $($_.Current.AutomationId) | $($_.Current.Name)" }
     return
 }
@@ -133,6 +147,16 @@ Assert-Cleared
 Invoke-Id 'Coach.Next'
 Wait-Text 'Coach.Progress' '^1 of ' | Out-Null
 Invoke-Id 'Coach.Stop'
+Assert-Cleared
+Select-Id 'Coach.Sample.owner-declines'
+Invoke-Id 'Coach.Next'
+Wait-Text 'Coach.Progress' '^1 of ' | Out-Null
+Invoke-Id 'Coach.Next'
+$refused=Wait-Text 'Coach.Permission' 'Introduction: Declined \[TURN-02\]'
+Set-Toggle 'Crm.Mock' $true
+Wait-Text 'Crm.Brief' 'ZACT-206' | Out-Null
+if ((Find-Id 'Coach.Permission').Current.Name -ne $refused) { throw 'Existing CRM activity changed the recorded refusal' }
+Invoke-Id 'Coach.Reset'
 Assert-Cleared
 Set-Toggle 'Models.Rehearsal' $false
 Wait-Text 'Coach.Mode' '^LIVE MODE' | Out-Null

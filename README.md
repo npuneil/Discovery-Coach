@@ -27,6 +27,8 @@ Extract the matching [private release](https://github.com/npuneil/Discovery-Coac
 
 Turn off authored rehearsal, review the profile's model IDs, then **Load**. Enable **Prepare/download** separately if the exact models/provider are not cached. Models are not in the ZIP. Live speech transcribes bundled synthetic WAVs; local reasoning drafts questions and optional Spanish captions. If a draft is malformed or fails a safety check, the rep sees a withheld suggestion and can continue from the heard turn; no authored question replaces it. No microphone or real customer recording is used.
 
+**A refusal survives the next turn.** Discussion and introduction each show `Not recorded`, `Granted`, or `Declined` with the source turn when known. A grant requires a matching explicit clause in both the customer's transcribed words and that synthetic turn's script. A recognized refusal in either can veto a grant. Neutral turns, a narrower evidence window, an unusable model draft, and a CRM lookup cannot undo a refusal. Resetting the conversation clears both decisions. This is a conservative check for the six fixtures, not a way to capture consent from real customers. The model generates only a question; the app supplies the permission guidance.
+
 Foundry Local 2.1 runs in-process, not in the MCP server. Model/provider setup and operational telemetry can use the network; local inference is not an air-gap guarantee. Discussion and introduction are separate. No eligibility decision, product recommendation, legal/tax advice, account opening or referral occurs. Interactive sessions are not auto-saved. Explicit test exports contain synthetic transcripts and outputs; SDK operational logs may also exist.
 
 ## Build and replay
@@ -49,8 +51,10 @@ foreach ($mode in 'none','mock') {
 }
 ```
 
-`--list-profiles` reports all targets and hardware mismatches without inference or MCP calls. `--live-test` runs real inference on compatible hardware. Replays and live tests use the profile's residency and caption defaults; `--sequential`/`--parallel` and `--captions`/`--no-captions` are explicit overrides. `--prepare` permits downloads; it is not a download-only test.
+`--list-profiles` reports all targets and hardware mismatches without inference or MCP calls. `--live-test` runs real inference on compatible hardware. Replays and live tests use the profile's residency and caption defaults; `--sequential`/`--parallel` and `--captions`/`--no-captions` are explicit overrides. `--prepare` permits downloads only with `--live-test`; it is not a download-only test. Headless commands reject unknown or repeated options instead of guessing. In particular, two `--crm` choices make no lookup, and two `--output` destinations leave both files untouched.
 
 ## Device acceptance
 
 See [DEVICE-MODELS.md](DEVICE-MODELS.md) for all ten targets and the distinction between software coverage and hardware measurement. `tests\device_matrix.py` compares the actual packaged executables with and without MCP across all six calls. `tools\Test-PhysicalDevice.ps1` (also shipped in each ZIP) runs both modes with real models on the device in front of you.
+
+From a checkout, `python tests\live_scenarios.py --profile ultra-16` runs **all six complete calls in both modes** using prepared models. Set `--exe`, `--model-cache` or `--reasoning-model` to check a particular release or supported exact variant. The run verifies live speech, actual providers and context limits, refusal handling, and mode-to-mode equality of the transcript, permissions and evidence. It reports shown versus withheld questions separately and flags a call with no usable question. It never requests a download. Release acceptance results are supplied alongside the ZIPs; counts of displayed questions are not a measure of advice quality.

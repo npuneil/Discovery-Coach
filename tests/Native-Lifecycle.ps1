@@ -8,7 +8,8 @@ $rid=if ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture -eq
 $exe=if ($ExecutablePath) { (Resolve-Path -LiteralPath $ExecutablePath).Path } else { Join-Path $root "native\bin\publish\$rid\Zava.DiscoveryCoach.exe" }
 if (-not (Test-Path -LiteralPath $exe)) { throw "Build the standalone native app first: $exe" }
 if (Get-Process -Name 'Zava.DiscoveryCoach' -ErrorAction SilentlyContinue | Where-Object MainWindowTitle -like '*(Smoke)*') { throw 'A standalone smoke instance is already running' }
-$app=$null
+$app=$null; $group=$null
+if (-not ('SmokeProcessGroup' -as [type])) { Add-Type -Path (Join-Path $PSScriptRoot 'SmokeProcessGroup.cs') }
 try {
     $runtime=Join-Path $root '.runtime'
     New-Item -ItemType Directory -Path $runtime -Force | Out-Null
@@ -22,23 +23,30 @@ try {
     }
     Write-Output 'PASS: Headless JSON profile / actual-hardware diagnostics without inference'
     $app=Start-Process -FilePath $exe -ArgumentList '--rehearsal','--smoke' -WorkingDirectory $root -PassThru
+    $group=[SmokeProcessGroup]::new($app)
     $deadline=(Get-Date).AddSeconds($ReadySeconds); $window=$null
     do {
-        $window=[System.Windows.Automation.AutomationElement]::RootElement.FindFirst([System.Windows.Automation.TreeScope]::Children,
-            [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ProcessIdProperty,$app.Id))
-        if ($window) { break }
+        $app.Refresh()
         if ($app.HasExited) { throw "Standalone app exited $($app.ExitCode)" }
+        if ($app.MainWindowHandle -ne [IntPtr]::Zero) {
+            $window=[System.Windows.Automation.AutomationElement]::FromHandle($app.MainWindowHandle)
+            if ($window.Current.ProcessId -ne $app.Id) { throw 'Unexpected window owner' }
+            break
+        }
         Start-Sleep -Milliseconds 200
     } while ((Get-Date) -lt $deadline)
     if (-not $window) { throw 'Standalone window did not appear' }
     & (Join-Path $PSScriptRoot 'Native-Smoke.ps1') -AppPid $app.Id -ReadySeconds $ReadySeconds -CaptureDirectory $CaptureDirectory
-    $children=Get-CimInstance Win32_Process | Where-Object ParentProcessId -eq $app.Id
-    if ($children | Where-Object Name -like 'python*') { throw 'Standalone app unexpectedly launched a Python backend' }
+    $deadline=(Get-Date).AddSeconds(5)
+    while ($group.ActiveProcesses -gt 1 -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 100 }
+    if ($group.ActiveProcesses -ne 1) { throw 'Unexpected surviving coach child after mock lookup and reset' }
     $second=Start-Process -FilePath $exe -ArgumentList '--rehearsal','--smoke' -WorkingDirectory $root -PassThru
     if (-not $second.WaitForExit(15000)) { Stop-Process -Id $second.Id -Force; throw 'Single-instance handoff failed' }
     $window.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close()
     if (-not $app.WaitForExit(20000)) { throw 'Standalone app failed graceful shutdown' }
-    Write-Output 'PASS: Independent standalone identity, rehearsal startup, single-instance handoff, no Python backend and graceful disposal'
+    if ($group.ActiveProcesses -ne 0) { throw 'A coach child survived window disposal' }
+    Write-Output 'PASS: Independent standalone identity, rehearsal startup, single-instance handoff and graceful disposal without surviving children'
 } finally {
     if ($app -and (Get-Process -Id $app.Id -ErrorAction SilentlyContinue)) { Stop-Process -Id $app.Id -Force }
+    if ($group) { $group.Dispose() }
 }

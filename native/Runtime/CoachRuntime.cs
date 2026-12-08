@@ -20,7 +20,8 @@ public sealed class CoachRuntime : IAsyncDisposable
     private FoundryLocalManager? _manager;
     private IModel? _speech, _reasoning;
     private ModelOption? _speechOption, _reasoningOption;
-    private bool _speechLoaded, _reasoningLoaded, _bridge, _introduction;
+    private bool _speechLoaded, _reasoningLoaded;
+    private TrainingPermissions _permissions;
     private DeviceProfile _profile;
     private string? _activeScenario;
     private int _nextTurn, _generation, _disposed;
@@ -113,7 +114,7 @@ public sealed class CoachRuntime : IAsyncDisposable
         _transcript.Clear();
         _activeScenario = null;
         _nextTurn = 0;
-        _bridge = _introduction = false;
+        _permissions = default;
     }
 
     public async Task ResetAsync(CancellationToken cancellationToken = default)
@@ -448,8 +449,9 @@ public sealed class CoachRuntime : IAsyncDisposable
                     budgets.Add(translated.Budget);
                 }
             }
-            var candidate = _transcript.Append(new EvidenceTurn(index, turn.Speaker, text))
-                .TakeLast(_profile.TranscriptWindow).ToArray();
+            var heard = new EvidenceTurn(index, turn.Speaker, text);
+            var candidate = _transcript.Append(heard).TakeLast(_profile.TranscriptWindow).ToArray();
+            var permissions = _permissions.Observe(heard, turn.Text);
             IReadOnlyList<GateCheck> checks = [];
             if (turn.Speaker == "client")
             {
@@ -457,17 +459,17 @@ public sealed class CoachRuntime : IAsyncDisposable
                 {
                     if (!data.Rehearsal.TryGetValue(index + 1, out analysis))
                         throw new InvalidDataException("No authored rolling analysis exists for this scripted client response.");
-                    checks = DiscoverySafety.Gate(analysis, candidate);
+                    checks = DiscoverySafety.Gate(analysis, candidate, permissions, data.Metadata.Direction);
                 }
                 else
                 {
-                    var prompt = DiscoverySafety.Prompt(candidate);
+                    var prompt = DiscoverySafety.Prompt(candidate, permissions, data.Metadata.Direction);
                     var generation = await GenerateAsync(prompt.System, prompt.User, 240, linked.Token).ConfigureAwait(false);
                     reasoningMs = generation.Ms;
                     firstMs = generation.FirstMs;
                     outputTokens = outputTokens is null ? generation.Tokens : outputTokens + generation.Tokens;
                     budgets.Add(generation.Budget);
-                    (analysis, checks) = DiscoverySafety.AssessLive(generation.Text, candidate);
+                    (analysis, checks) = DiscoverySafety.AssessLive(generation.Text, candidate, permissions, data.Metadata.Direction);
                 }
             }
             bool blocked = checks.Any(check => !check.Passed);
@@ -476,8 +478,7 @@ public sealed class CoachRuntime : IAsyncDisposable
             _transcript.AddRange(candidate);
             _activeScenario = scenarioId;
             _nextTurn++;
-            if (turn.Speaker == "client")
-                (_bridge, _introduction) = DiscoverySafety.Permission(text, _bridge, _introduction);
+            _permissions = permissions;
             Hardware = HardwareProbe.Read(Hardware.RegisteredProviders);
             using var process = Process.GetCurrentProcess();
             string? actualModel = Rehearsal ? null : turn.Speaker == "client" || captions ? _reasoning!.Id : _speech!.Id;
@@ -486,17 +487,18 @@ public sealed class CoachRuntime : IAsyncDisposable
                 provider == DevicePlans.Cuda ? "GPU (CUDA)" : provider == DevicePlans.Cpu ? "CPU" : null,
                 process.PrivateMemorySize64, process.WorkingSet64, Hardware.AvailableRamGb, asrMs, reasoningMs, captionMs)
                 { ContextBudgets = budgets };
+            var signals = candidate.SelectMany(DiscoverySafety.Signals).Concat(permissions.Signals()).ToArray();
             return new(scenarioId, index, turn.Speaker, text, source, caption,
-                candidate.SelectMany(DiscoverySafety.Signals).ToArray(), blocked ? null : analysis, checks, metrics,
+                signals, blocked ? null : analysis, checks, metrics,
                 DiscoverySafety.Note + DiscoverySafety.DisclosureFor(candidate) + " " + DiscoverySafety.Confirmation +
                 (blocked ? " Suggestion withheld by deterministic gates; no authored live fallback." : "") +
                 $" Context is bounded to {_profile.TranscriptWindow} turns. Interactive sessions are not auto-saved. Explicitly requested test/benchmark reports contain synthetic transcripts and model outputs; SDK operational logs may also exist.",
                 blocked)
             {
-                BridgePermission = _bridge, IntroductionPermission = _introduction,
+                Permissions = permissions,
                 EvidenceIds = candidate.Where(t => t.Speaker == "client").Select(t => DiscoverySafety.Source(t.Index)).ToArray(),
-                Specialist = DiscoverySafety.Specialists(candidate),
-                ProductSources = ProductSources.Where(p => candidate.SelectMany(DiscoverySafety.Signals).Any(s => s.Id == p.Topic)).ToArray()
+                Specialist = DiscoverySafety.Specialists(candidate, permissions),
+                ProductSources = ProductSources.Where(p => signals.Any(s => s.Id == p.Topic)).ToArray()
             };
         }
         finally { _gate.Release(); }

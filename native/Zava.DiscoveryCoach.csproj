@@ -18,6 +18,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
     <AssemblyName>Zava.DiscoveryCoach</AssemblyName>
+    <Version>1.0.1</Version>
     <RootNamespace>ZavaDiscoveryCoach</RootNamespace>
     <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
     <StartupObject>ZavaDiscoveryCoach.Program</StartupObject>

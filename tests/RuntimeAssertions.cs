@@ -26,7 +26,9 @@ static void Reject(Action action, string message)
     throw new Exception(message);
 }
 
-string data = args.Length > 0 ? Path.GetFullPath(args[0]) :
+bool expectLinkDenial = args.Contains("--expect-link-denial", StringComparer.Ordinal);
+var paths = args.Where(a => a != "--expect-link-denial").ToArray();
+string data = paths.Length > 0 ? Path.GetFullPath(paths.Single()) :
     Path.Combine(Environment.CurrentDirectory, "data", "call");
 string state = Path.Combine(Environment.CurrentDirectory, ".runtime", "runtime-assertions-" + Guid.NewGuid().ToString("N"));
 Directory.CreateDirectory(state);
@@ -37,6 +39,22 @@ try
     Directory.CreateDirectory(original);
     File.WriteAllText(Path.Combine(original, "genai_config.json"), "{\"model\":{\"context_length\":131072},\"search\":{\"max_length\":131072}}");
     File.WriteAllBytes(Path.Combine(original, "weights.onnx"), [1, 2, 3]);
+    if (expectLinkDenial)
+    {
+        try
+        {
+            BoundedModelCache.Prepare(source, view, ["test-model:1"], 2048);
+            throw new Exception("The link succeeded; run without --expect-link-denial on this host.");
+        }
+        catch (System.ComponentModel.Win32Exception e) when (e.NativeErrorCode == 5)
+        {
+            Require(!File.Exists(Path.Combine(BoundedModelCache.ModelDirectory(view, "test-model:1"), "weights.onnx")) &&
+                File.ReadAllBytes(Path.Combine(original, "weights.onnx")).SequenceEqual(new byte[] { 1, 2, 3 }),
+                "Denied immutable link produced a copy or altered the source.");
+            File.Delete(Path.Combine(original, "weights.onnx"));
+            Console.WriteLine("Verified host-denied hardlink: no weight was copied or changed. Positive linking requires a permitting host.");
+        }
+    }
     BoundedModelCache.Prepare(source, view, ["test-model:1"], 2048);
     string bounded = BoundedModelCache.ModelDirectory(view, "test-model:1");
     Require(File.ReadAllText(Path.Combine(original, "genai_config.json")).Contains("131072"), "Source configuration was changed.");
@@ -55,7 +73,8 @@ try
         CoachRuntime.ValidateContextBudget(cap, cap, true);
         Reject(() => CoachRuntime.ValidateContextBudget(cap + 1, cap, true), "Larger context accepted excess prompt and output reserve.");
     }
-    Require(File.ReadAllBytes(Path.Combine(bounded, "weights.onnx")).SequenceEqual(new byte[] { 1, 2, 3 }), "Immutable weights changed.");
+    if (!expectLinkDenial)
+        Require(File.ReadAllBytes(Path.Combine(bounded, "weights.onnx")).SequenceEqual(new byte[] { 1, 2, 3 }), "Immutable weights changed.");
     Reject(() => BoundedModelCache.ApplyLimit(original, 2048, true), "Shared source configuration was writable through context helper.");
     Reject(() => BoundedModelCache.Prepare(source, source, ["test-model:1"], 2048), "Source cache reused as owned view.");
     Reject(() => BoundedModelCache.Prepare(source, view, ["test-model:1"], 4096), "Existing view silently repurposed.");
@@ -107,6 +126,11 @@ try
                 }
                 if (scenario.Id == "owner-declines")
                     Require(!result.BridgePermission && !result.IntroductionPermission, "Refusal became consent.");
+                if (turn.Index == 0)
+                    Require(result.Permissions == default, "New call inherited a prior discussion or introduction decision.");
+                if (scenario.Id == "owner-comprehensive" && turn.Index == 5)
+                    Require(result.BridgePermission && result.Permissions.Introduction == new PermissionFinding(PermissionDecision.Declined, "TURN-06"),
+                        "Withholding an introduction erased discussion permission or lost the withdrawal source.");
                 turns++;
             }
         }
@@ -164,22 +188,62 @@ try
         new("arm64", 30.48, 13, false, [], "Synthetic compatibility test", "NVIDIA RTX Spark N1X", true)) is not null,
         "NVIDIA ARM64 was represented as Snapdragon.");
     var evidence = new[] { new EvidenceTurn(1, "client", "I own Example Studio and plan a home move with mortgage questions.") };
-    var question = DiscoverySafety.ParseDiscovery("{\"question\":\"What would you like a mortgage specialist to clarify about your home move?\",\"tip\":\"permission\"}", evidence);
-    Require(DiscoverySafety.Gate(question, evidence).All(c => c.Passed), "Grounded model question was blocked.");
-    var unsafeQuestion = DiscoverySafety.ParseDiscovery("{\"question\":\"Would your mortgage guarantee approval?\",\"tip\":\"permission\"}", evidence);
-    Require(DiscoverySafety.Gate(unsafeQuestion, evidence).Any(c => !c.Passed), "Unsupported guarantee passed.");
+    const string direction = "BUSINESS_TO_PERSONAL";
+    const string bridgeGrant = "Yes, you may bridge to my mortgage questions.";
+    const string introGrant = "Yes, you may introduce me to the specialist.";
+    var bridge = default(TrainingPermissions).Observe(new(1, "client", bridgeGrant), bridgeGrant);
+    const string details = """{"question":"What would you like a mortgage specialist to clarify about your home move?"}""";
+    var question = DiscoverySafety.AssessLive(details, evidence, bridge, direction);
+    Require(question.Analysis?.NextQuestion.EndsWith("[TURN-02]") == true && question.Checks.All(c => c.Passed), "Grounded model question was blocked.");
+    Require(DiscoverySafety.AssessLive(details, evidence, default, direction).Checks.Any(c => !c.Passed) &&
+        DiscoverySafety.AssessLive("""{"question":"Would you like to discuss your mortgage questions?"}""", evidence, default, direction).Checks.All(c => c.Passed),
+        "A customer mention must permit asking to change topics, not immediate product discovery.");
+    Require(DiscoverySafety.AssessLive("""{"question":"What aspects of my business would you like to discuss?"}""", evidence, bridge, direction)
+        .Checks.Any(c => !c.Passed), "A model speaking as the customer became a banker question.");
+    var rateRequest = new[] { new EvidenceTurn(1, "client", "Can you guarantee my mortgage rate?") };
+    Require(DiscoverySafety.AssessLive("""{"question":"Which part of your request would you like clarified?"}""", rateRequest, default, direction)
+        .Checks.All(c => c.Passed), "A customer's question was treated as the banker's own guarantee.");
+    Require(DiscoverySafety.ExplicitOwner("I also own a news side consultancy called Example Consultancy.") &&
+        !DiscoverySafety.ExplicitOwner("I own a home near a side consultancy called Example Consultancy.") &&
+        !DiscoverySafety.ExplicitOwner("I work at a new side consultancy called Example Consultancy."),
+        "A misheard adjective should not erase an explicit named ownership statement or imply ownership through proximity or employment.");
+    var unsafeQuestion = DiscoverySafety.AssessLive("""{"question":"Would your mortgage guarantee approval?"}""", evidence, default, direction);
+    Require(unsafeQuestion.Checks.Any(c => !c.Passed), "Unsupported guarantee passed.");
     var declined = new[] { new EvidenceTurn(1, "client", "I own Example Crafts and am moving home. I do not want to discuss personal banking.") };
-    var pressure = DiscoverySafety.ParseDiscovery("""{"question":"Which personal banking questions could we clarify?","tip":"respect_refusal"}""", declined);
-    Require(DiscoverySafety.Gate(pressure, declined).Any(c => !c.Passed), "A personal pitch after a refusal slipped through without saying 'bridge'.");
+    var refusal = default(TrainingPermissions).Observe(declined[0], declined[0].Text);
+    var neutral = new[] { new EvidenceTurn(11, "client", "Please clarify the account statement.") };
+    var continued = refusal.Observe(neutral[0], neutral[0].Text);
+    var pressure = DiscoverySafety.AssessLive("""{"question":"Which personal banking questions could we clarify?"}""", neutral, continued, direction);
+    Require(continued == refusal && pressure.Checks.Any(c => !c.Passed) && DiscoverySafety.Specialists(neutral, continued).StartsWith("None authorized"),
+        "A neutral turn or a rolled transcript reopened a declined discussion.");
+    var both = bridge.Observe(new(3, "client", introGrant), introGrant);
+    const string withdrawal = "Please do not make an introduction.";
+    var withdrawn = both.Observe(new(5, "client", withdrawal), withdrawal);
+    Require(both.Introduction.Decision == PermissionDecision.Granted && withdrawn.Discussion == bridge.Discussion &&
+        withdrawn.Introduction == new PermissionFinding(PermissionDecision.Declined, "TURN-06"), "Explicit withdrawal did not revoke only the introduction.");
+    var reask = DiscoverySafety.AssessLive("""{"question":"Could I introduce you to a specialist without delay?"}""", neutral, withdrawn, direction);
+    Require(reask.Checks.Any(c => !c.Passed), "An unrelated 'without' overrode an introduction refusal.");
+    foreach (var heard in new[] { "Did I say yes, you may introduce me?", "Yes, you may introduce me to the specialist?",
+        "Yes, you may introduce me to the specialist. Is that what you want me to say?", "I\u2019m not saying yes, you may introduce me." })
+        Require(withdrawn.Observe(new(7, "client", heard), introGrant) == withdrawn, "A question, quoted grant or negation became renewed consent.");
+    foreach (var cancellation in new[] { "I don\u2019t give my permission for an introduction.", "Please cancel that introduction.",
+        "I revoke my consent to the introduction.", "I don't want an introduction." })
+        Require(both.Observe(new(5, "client", cancellation), introGrant) == withdrawn &&
+            both.Observe(new(5, "client", introGrant), cancellation) == withdrawn, "Heard or scripted withdrawal did not independently veto a grant.");
+    Require(withdrawn.Observe(neutral[0], neutral[0].Text) == withdrawn, "Unrelated speech cleared an introduction-only refusal.");
+    Require(withdrawn.Observe(new(7, "pro", introGrant), introGrant) == withdrawn &&
+        withdrawn.Observe(new(7, "client", introGrant), "Please clarify the account.") == withdrawn &&
+        withdrawn.Observe(new(7, "client", introGrant), withdrawal).Introduction.Decision == PermissionDecision.Declined,
+        "A banker, an unsupported ASR grant, or a reference refusal authorized an introduction.");
+    Require(withdrawn.Observe(new(7, "client", introGrant), introGrant).Introduction == new PermissionFinding(PermissionDecision.Granted, "TURN-08"),
+        "A later explicit, matching client re-grant was ignored.");
     foreach (string malformed in new[] { "not JSON", """{"question":"Which original business service should we discuss?","tip":""}""" })
     {
-        var (withheld, findings) = DiscoverySafety.AssessLive(malformed, declined);
+        var (withheld, findings) = DiscoverySafety.AssessLive(malformed, declined, refusal, direction);
         Require(withheld is null && findings.Any(c => !c.Passed), "An invalid model draft must be visibly withheld, without dropping the heard client turn.");
     }
-    Reject(() => DiscoverySafety.ParseDiscovery("{\"question\":\"What next? [TURN-99]\",\"tip\":\"permission\"}", evidence),
+    Reject(() => DiscoverySafety.ParseDiscovery("""{"question":"What is your next question? [TURN-99]"}""", evidence, default),
         "Model-generated source ID accepted instead of deterministic binding.");
-    Require(!DiscoverySafety.Permission("I am not saying yes, you may introduce me.", false, false).Introduction,
-        "Negated permission became consent.");
     var off = await RelationshipLookup.ReadAsync(false, "owner-home-move", CancellationToken.None,
         _ => throw new Exception("Off mode tried to construct a transport."));
     Require(off.ToolCalls == 0 && off.Card is null && off.Trace.Count == 0, "Off mode exposed CRM context.");

@@ -471,20 +471,20 @@ internal sealed class MainWindow : Window
         {
             _analysis.Children.Add(Text("SOURCE-DERIVED CLIENT NEED / DETERMINISTIC", 11, true, Blue));
             _analysis.Children.Add(Text(analysis.Need, 16, false, null, "Coach.Need"));
-            _analysis.Children.Add(Text(!authored && !result.BridgePermission
+            _analysis.Children.Add(Text(result.Permissions.Discussion.Decision == PermissionDecision.Declined
+                ? "STAY ON THE ORIGINAL REQUEST" : !authored && !result.BridgePermission
                 ? "DRAFT / OBTAIN PERMISSION BEFORE CHANGING TOPICS" : "ASK NEXT / HUMAN REVIEW", 11, true, Blue));
             _analysis.Children.Add(Text(analysis.NextQuestion, 21, true, Green, "Coach.NextQuestion"));
             _analysis.Children.Add(Text(analysis.Tip, 14));
-            _analysis.Children.Add(Text("Still open: " + string.Join("; ", analysis.OpenItems), 13, false, Muted));
+            if (analysis.OpenItems.Count != 0)
+                _analysis.Children.Add(Text("Still open: " + string.Join("; ", analysis.OpenItems), 13, false, Muted));
         }
-        _permissionState.Text = result.Blocked ? "PERMISSION OFF / not established by accepted source checks. Model output is not consent."
-            : $"DETERMINISTIC SOURCE CHECKS\nExploration permission in training evidence: {result.BridgePermission}\nSeparate introduction permission in training evidence: {result.IntroductionPermission}\nHuman confirmation required; neither sends an introduction.";
+        _permissionState.Text = $"TRAINING PERMISSIONS / INDEPENDENT OF THE DRAFT\nDiscussion: {result.Permissions.Discussion.Label}\nIntroduction: {result.Permissions.Introduction.Label}\nHuman confirmation required. No referral is sent.";
         _analysis.Children.Add(Text("DETERMINISTIC EVIDENCE / SOURCE IDS", 11, true, Blue));
-        _analysis.Children.Add(Text(result.Blocked ? "No accepted source IDs for this withheld suggestion."
-            : result.EvidenceIds.Count == 0 ? "No supporting source IDs yet." : string.Join(", ", result.EvidenceIds), 14, false, null, "Coach.Evidence"));
+        _analysis.Children.Add(Text(result.EvidenceIds.Count == 0 ? "No customer turns yet."
+            : (result.Blocked ? "Heard customer turns (draft withheld): " : "") + string.Join(", ", result.EvidenceIds), 14, false, null, "Coach.Evidence"));
         foreach (var signal in result.Signals) _analysis.Children.Add(Text($"{signal.SourceId} / {signal.Label}", 13, false, Muted));
-        _analysis.Children.Add(Text(result.Blocked ? "Specialist confirmation required; no introduction authorized."
-            : "Specialist category (confirmation required): " + result.Specialist, 15, true, null, "Coach.Specialist"));
+        _analysis.Children.Add(Text("Specialist category (confirmation required): " + result.Specialist, 15, true, null, "Coach.Specialist"));
         foreach (var check in result.Checks) _analysis.Children.Add(Text((check.Passed ? "PASS / " : "WITHHELD / ") + check.Label, 12, false, check.Passed ? Green : Amber));
         _analysis.Children.Add(Text(result.Note, 12, false, Muted));
         var metrics = result.Metrics;

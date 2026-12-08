@@ -57,8 +57,8 @@
                       "index":  6,
                       "speaker":  "pro",
                       "file":  "turn-07.wav",
-                      "text":  "Understood. Separately, may I introduce you to mortgage, life insurance and estate and trust planning specialists?",
-                      "seconds":  8.79
+                      "text":  "Understood. We will not make an introduction. Which of your questions would you like to explore here?",
+                      "seconds":  7.54
                   },
                   {
                       "index":  7,
@@ -89,7 +89,7 @@
                          "Sí, puede pasar a esas preguntas personales. También quiero preguntar por un seguro de vida para mi familia y mi negocio, y por planificación patrimonial y de sucesión.",
                          "Podemos explorar conversaciones con especialistas en hipotecas, seguros de vida y planificación patrimonial. Las condiciones y el acceso requieren confirmación. Comprar un seguro no es necesario para servicios bancarios ni crédito.",
                          "Quiero entender esas tres áreas, pero todavía no autorizo ninguna presentación.",
-                         "Entendido. Por separado, ¿me autoriza a presentarle a especialistas en hipotecas, seguros de vida y planificación patrimonial y de fideicomisos?",
+                         "Entendido. No haremos ninguna presentación. ¿Cuál de sus preguntas le gustaría explorar aquí?",
                          "Sí, puede presentarme a esos tres especialistas para conversar. Entiendo que esto no es una recomendación de producto ni una decisión de crédito.",
                          "Un banquero revisará primero la propuesta local. No se ha enviado nada. Los productos de seguros e inversión no están asegurados por la FDIC, no están garantizados por el banco, no son depósitos y pueden perder valor. No se ofrece asesoramiento fiscal, legal, de seguros ni de inversiones.",
                          "Gracias. Confirme la disponibilidad actual, el acceso, la elegibilidad, las licencias, la ubicación y las condiciones con cada especialista antes de seguir adelante."

@@ -11,46 +11,11 @@ $sdk = if ($DotnetPath) { (Resolve-Path -LiteralPath $DotnetPath).Path }
     elseif (Test-Path -LiteralPath (Join-Path $HOME '.dotnet\dotnet.exe')) { Join-Path $HOME '.dotnet\dotnet.exe' }
     else { (Get-Command dotnet -ErrorAction Stop).Source }
 $assets = Join-Path $root 'native\Assets'
-New-Item -ItemType Directory -Path $assets -Force | Out-Null
-Add-Type -AssemblyName System.Drawing
-$sizes = @(16,24,32,48,64,128,256)
-$images = @()
-foreach ($size in $sizes) {
-    $bitmap = New-Object Drawing.Bitmap($size,$size)
-    $graphics = [Drawing.Graphics]::FromImage($bitmap)
-    $graphics.Clear([Drawing.Color]::FromArgb(52,30,99))
-    $graphics.SmoothingMode = [Drawing.Drawing2D.SmoothingMode]::AntiAlias
-    $graphics.TextRenderingHint = [Drawing.Text.TextRenderingHint]::AntiAliasGridFit
-    $font = New-Object Drawing.Font('Segoe UI',([single]($size*.42)),[Drawing.FontStyle]::Bold,[Drawing.GraphicsUnit]::Pixel)
-    $format = New-Object Drawing.StringFormat
-    $format.Alignment = [Drawing.StringAlignment]::Center
-    $format.LineAlignment = [Drawing.StringAlignment]::Center
-    $graphics.DrawString('ZC',$font,[Drawing.Brushes]::White,
-        [Drawing.RectangleF]::new(0,-$size*.06,$size,$size),$format)
-    $brush = New-Object Drawing.SolidBrush([Drawing.Color]::FromArgb(72,218,203))
-    $graphics.FillEllipse($brush,[single]($size*.77),[single]($size*.74),[single]($size*.14),[single]($size*.14))
-    $stream = New-Object IO.MemoryStream
-    $bitmap.Save($stream,[Drawing.Imaging.ImageFormat]::Png)
-    $images += ,$stream.ToArray()
-    if ($size -eq 256) { $bitmap.Save((Join-Path $assets 'AppMark.png'),[Drawing.Imaging.ImageFormat]::Png) }
-    $stream.Dispose(); $brush.Dispose(); $format.Dispose(); $font.Dispose(); $graphics.Dispose(); $bitmap.Dispose()
+foreach ($icon in 'AppIcon.ico','AppMark.png') {
+    if (-not (Test-Path -LiteralPath (Join-Path $assets $icon) -PathType Leaf)) {
+        throw "Missing checked-in application artwork: $icon"
+    }
 }
-$stream = New-Object IO.MemoryStream
-$writer = New-Object IO.BinaryWriter($stream)
-$writer.Write([uint16]0); $writer.Write([uint16]1); $writer.Write([uint16]$sizes.Count)
-$offset = 6+16*$sizes.Count
-for($index=0;$index -lt $sizes.Count;$index++) {
-    $dimension = if($sizes[$index] -eq 256) { 0 } else { $sizes[$index] }
-    $writer.Write([byte]$dimension); $writer.Write([byte]$dimension)
-    $writer.Write([byte]0); $writer.Write([byte]0)
-    $writer.Write([uint16]1); $writer.Write([uint16]32)
-    $writer.Write([uint32]$images[$index].Length); $writer.Write([uint32]$offset)
-    $offset += $images[$index].Length
-}
-foreach($image in $images) { $writer.Write([byte[]]$image) }
-$writer.Flush()
-[IO.File]::WriteAllBytes((Join-Path $assets 'AppIcon.ico'),$stream.ToArray())
-$writer.Dispose(); $stream.Dispose()
 
 function Publish-Coach([string]$rid, [string]$output) {
     $platform = if($rid -eq 'win-arm64') { 'ARM64' } else { 'x64' }
